@@ -140,6 +140,24 @@ footer.site a{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
 html[data-lang="en"] .ar{display:none}
 html[data-lang="ar"] .en{display:none}
+
+/* Calm, compact project discovery */
+:root{--bg:#f0f7f4;--panel:#fcfffd;--ink:#17342d;--muted:#47645c;--line:#cbded6;--accent:#08745e;--accent-soft:#d9eee5;--gold:#906923;--radius:18px}
+html[data-theme="dark"]{--bg:#071c18;--panel:#102c25;--ink:#e3f6ec;--muted:#a9c9bb;--line:#285344;--accent:#79d8af;--accent-soft:#173e30}
+.hero{padding:clamp(28px,5vw,56px) 0 24px}
+.hero h1{font-size:clamp(2.2rem,5vw,4.2rem);line-height:1.08;max-width:18ch}
+.hero .lede{max-width:64ch}
+.stats{gap:12px}
+.stats li{border-color:var(--line);background:var(--panel)}
+#featured,#projects,#extensions,#about{scroll-margin-top:78px}
+.card{transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-2px)}
+#featuredGrid .card{min-height:0}
+#featuredGrid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+#projects .toolbar{position:sticky;top:62px;z-index:12;background:var(--bg);padding:12px 0}
+#featured .sec-head,#projects .sec-head{margin-bottom:16px}
+@media(max-width:700px){#projects .toolbar{position:static}.hero{padding:28px 0 18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.card:hover{transform:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -226,14 +244,14 @@ html[data-lang="ar"] .en{display:none}
   <div class="wrap hero">
     <span class="eyebrow"><span class="ar">بشمهندس عامر كريم</span><span class="en">Eng. Amer Karim</span></span>
     <h1><span class="ar">كل المشاريع في مكان واحد.</span><span class="en">Every project, in one place.</span></h1>
-    <p class="lede"><span class="ar">أبني منصات تعليمية ومختبرات تفاعلية وحاسبات وأدوات صغيرة، وأشياء بصرية بتتحرك. كل اللي هنا شغّال ومفتوح على النت دلوقتي، مفيش لينك ميت.</span>
-      <span class="en">Educational platforms, interactive labs, calculators, small tools and visual pieces. Everything here is live right now. No dead links.</span></p>
+    <p class="lede"><span class="ar">أبني منصات تعليمية ومختبرات تفاعلية وحاسبات وأدوات صغيرة، وأشياء بصرية بتتحرك. تصفح الفهرس بالأقسام أو ابحث باسم المشروع.</span>
+      <span class="en">Educational platforms, interactive labs, calculators, small tools and visual pieces. Browse the catalog by category or search by name.</span></p>
     <p class="motto">One Day or Day One</p>
     <ul class="stats">
       <li><b id="statProjects">217</b><span class="ar">مشروع شغّال</span><span class="en">live projects</span></li>
       <li><b>6</b><span class="ar">إضافة VS Code</span><span class="en">VS Code extensions</span></li>
       <li><b id="statCats">12</b><span class="ar">قسم</span><span class="en">categories</span></li>
-      <li><b>100%</b><span class="ar">لينك شغّال</span><span class="en">links live</span></li>
+      <li><b>AK</b><span class="ar">منظومة المشاريع</span><span class="en">project ecosystem</span></li>
     </ul>
   </div>
 
@@ -242,7 +260,7 @@ html[data-lang="ar"] .en{display:none}
       <div class="sec-head">
         <div>
           <h2><span class="ar">ابدأ من هنا</span><span class="en">Start here</span></h2>
-          <p><span class="ar">أهم تسع حاجات، لو مش عارف تبدأ منين.</span><span class="en">The nine that matter most, if you don't know where to start.</span></p>
+          <p><span class="ar">ستة مشاريع مختارة للبدء.</span><span class="en">Six featured projects to get started.</span></p>
         </div>
       </div>
       <div class="grid" id="featuredGrid"></div>
@@ -358,7 +376,7 @@ function cardHTML(p, big){
 }
 
 function renderFeatured(){
-  const f = DATA.filter(p => p.f).slice(0,9);
+  const f = DATA.filter(p => p.f).slice(0,6);
   $("#featuredGrid").innerHTML = f.map(p => cardHTML(p,true)).join("");
 }
 
@@ -420,8 +438,8 @@ document.addEventListener("keydown", e => {
 
 (function init(){
   const usp = new URLSearchParams(location.search);
-  let lang = "ar", theme = null;
-  try { lang = usp.get("lang") || localStorage.getItem("ak-lang") || "ar"; theme = usp.get("theme") || localStorage.getItem("ak-theme"); } catch(e){ lang = usp.get("lang") || "ar"; }
+  let lang = "en", theme = null;
+  try { lang = usp.get("lang") || localStorage.getItem("ak-lang") || "en"; theme = usp.get("theme") || localStorage.getItem("ak-theme"); } catch(e){ lang = usp.get("lang") || "ar"; }
   if (!theme) theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   html.dataset.theme = theme;
   $("#yr").textContent = new Date().getFullYear();
